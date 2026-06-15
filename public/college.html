@@ -689,6 +689,103 @@
     color: #93a3c2;
   }
 
+  /* ===== Theme toggle button ===== */
+  .theme-toggle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(200, 169, 81, 0.4);
+    background: rgba(200, 169, 81, 0.1);
+    color: var(--gold-light);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    margin-left: 6px;
+    transition: background 0.25s ease, transform 0.25s ease, color 0.25s ease;
+  }
+  .theme-toggle:hover { background: rgba(200, 169, 81, 0.22); transform: rotate(20deg); }
+  .theme-toggle .icon-sun { display: none; }
+  .theme-toggle .icon-moon { display: block; }
+
+  /* ===== Map ===== */
+  .map-wrap {
+    margin-top: 46px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(26, 58, 107, 0.12);
+  }
+  .map-wrap iframe {
+    width: 100%;
+    height: 360px;
+    border: 0;
+    display: block;
+    filter: saturate(1.05);
+  }
+
+  /* ===== Dark theme overrides ===== */
+  [data-theme="dark"] body { color: #d7e0f0; }
+  [data-theme="dark"] .panel { background: #0b1d3a; }
+  [data-theme="dark"] .panel-white { background: #0e2447; }
+  [data-theme="dark"] .section-head h2 { color: #ffffff; }
+  [data-theme="dark"] .section-head p { color: #9fb0cc; }
+
+  [data-theme="dark"] .about-text p,
+  [data-theme="dark"] .goals-list li,
+  [data-theme="dark"] .dept-card p,
+  [data-theme="dark"] .faculty-card .spec,
+  [data-theme="dark"] .news-card p,
+  [data-theme="dark"] .vmg-card p,
+  [data-theme="dark"] .info-card p { color: #9fb0cc; }
+
+  [data-theme="dark"] .about-text h3,
+  [data-theme="dark"] .vmg-card h3,
+  [data-theme="dark"] .dept-card h3,
+  [data-theme="dark"] .faculty-card h3,
+  [data-theme="dark"] .news-card h3,
+  [data-theme="dark"] .info-card h4,
+  [data-theme="dark"] .form-group label { color: #ffffff; }
+
+  [data-theme="dark"] .vmg-card,
+  [data-theme="dark"] .dept-card,
+  [data-theme="dark"] .faculty-card,
+  [data-theme="dark"] .news-card,
+  [data-theme="dark"] .contact-form,
+  [data-theme="dark"] .info-card {
+    background: #14305c;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  [data-theme="dark"] .dept-card .tags span {
+    background: rgba(200, 169, 81, 0.14);
+    color: var(--gold-light);
+  }
+
+  [data-theme="dark"] .vmg-card .icon {
+    background: rgba(200, 169, 81, 0.14);
+    color: var(--gold-light);
+  }
+
+  [data-theme="dark"] .form-group input,
+  [data-theme="dark"] .form-group textarea {
+    background: #0e2447;
+    border-color: rgba(200, 169, 81, 0.25);
+    color: #ffffff;
+  }
+
+  [data-theme="dark"] .news-card .read-more { color: var(--gold-light); }
+  [data-theme="dark"] .map-wrap { border-color: rgba(200, 169, 81, 0.2); }
+  [data-theme="dark"] .map-wrap iframe { filter: invert(0.9) hue-rotate(180deg) saturate(0.8); }
+
+  [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+  [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+  /* smooth theme transition */
+  body, .panel, .panel-white, .vmg-card, .dept-card, .faculty-card,
+  .news-card, .contact-form, .info-card, .form-group input, .form-group textarea {
+    transition: background 0.4s ease, color 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+  }
+
   /* ===== Reveal animation ===== */
   .reveal {
     opacity: 0;
@@ -758,9 +855,15 @@
         <li><a href="#contact">تواصل معنا</a></li>
       </ul>
     </nav>
-    <button class="menu-toggle" id="menuToggle" aria-label="القائمة">
-      <span></span><span></span><span></span>
-    </button>
+    <div style="display:flex; align-items:center; gap:6px;">
+      <button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع الليلي والنهاري">
+        <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="القائمة">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -1060,6 +1163,15 @@
         </div>
       </div>
     </div>
+
+    <div class="map-wrap reveal">
+      <iframe
+        title="موقع كلية تكنولوجيا المعلومات - جامعة بابل على الخريطة"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=44.3600%2C32.4750%2C44.4400%2C32.5350&layer=mapnik&marker=32.5050%2C44.4000">
+      </iframe>
+    </div>
   </div>
 </section>
 
@@ -1119,6 +1231,22 @@
       menuToggle.classList.remove('active');
       navLinks.classList.remove('open');
     });
+  });
+
+  /* ===== Theme toggle (dark / light) ===== */
+  const themeToggle = document.getElementById('themeToggle');
+  const root = document.documentElement;
+  const savedTheme = localStorage.getItem('it-theme');
+  if (savedTheme === 'dark') root.setAttribute('data-theme', 'dark');
+  themeToggle.addEventListener('click', () => {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    if (isDark) {
+      root.removeAttribute('data-theme');
+      localStorage.setItem('it-theme', 'light');
+    } else {
+      root.setAttribute('data-theme', 'dark');
+      localStorage.setItem('it-theme', 'dark');
+    }
   });
 
   /* ===== Contact form ===== */
