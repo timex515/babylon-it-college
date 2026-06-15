@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>كلية تكنولوجيا المعلومات - جامعة بابل</title>
-<meta name="description" content="الموقع الرسمي لكلية تكنولوجيا المعلومات في جامعة بابل - العراق. أقسام علوم الحاسوب ونظم المعلومات وشبكات المعلومات." />
+ <meta name="description" content="الموقع الرسمي لكلية تكنولوجيا المعلومات في جامعة بابل - العراق. أقسام البرمجيات والشبكات وأمن المعلومات." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -445,7 +445,30 @@
   }
 
   .dept-card h3 { color: var(--navy); margin-bottom: 10px; font-size: 1.3rem; }
-  .dept-card p { color: var(--gray); font-size: 0.95rem; margin-bottom: 16px; }
+  .dept-card p { color: var(--gray); font-size: 0.95rem; margin-bottom: 16px; line-height: 1.7; }
+
+  .dept-card .features {
+    list-style: none;
+    text-align: right;
+    margin: 0 0 18px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .dept-card .features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    color: var(--gray);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .dept-card .features li svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: var(--gold);
+  }
 
   .dept-card .tags {
     display: flex;
@@ -733,6 +756,7 @@
   [data-theme="dark"] .about-text p,
   [data-theme="dark"] .goals-list li,
   [data-theme="dark"] .dept-card p,
+  [data-theme="dark"] .dept-card .features li,
   [data-theme="dark"] .faculty-card .spec,
   [data-theme="dark"] .news-card p,
   [data-theme="dark"] .vmg-card p,
@@ -873,7 +897,7 @@
     <span class="hero-badge">منارة العلم والتقنية في العراق</span>
     <div class="hero-logo">IT</div>
     <h1>كلية <span class="accent">تكنولوجيا المعلومات</span><br>جامعة بابل</h1>
-    <p>نُعدّ كوادر علمية متخصصة في علوم الحاسوب ونظم وشبكات المعلومات، ونسهم في بناء مجتمع رقمي متطور يواكب التطورات التقنية العالمية.</p>
+      <p>نُعدّ كوادر علمية متخصصة في البرمجيات والشبكات وأمن المعلومات، ونسهم في بناء مجتمع رقمي متطور يواكب التطورات التقنية العالمية.</p>
     <div class="hero-actions">
       <a href="#departments" class="btn btn-primary">استكشف أقسامنا</a>
       <a href="#contact" class="btn btn-ghost">تواصل معنا</a>
@@ -958,10 +982,16 @@
     <div class="cards-grid">
       <div class="dept-card reveal">
         <div class="dept-icon">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="13" y1="4" x2="11" y2="20"/></svg>
         </div>
-        <h3>علوم الحاسوب</h3>
-        <p>يركز على البرمجة، الخوارزميات، الذكاء الاصطناعي، وتطوير البرمجيات وقواعد البيانات.</p>
+        <h3>قسم البرمجيات</h3>
+        <p>يُعنى بإعداد مهندسي ومطوّري برمجيات قادرين على تحليل وتصميم وبناء الأنظمة البرمجية الحديثة وفق أحدث المنهجيات الهندسية، مع التركيز على الخوارزميات والذكاء الاصطناعي وتطوير تطبيقات الويب والهواتف.</p>
+        <ul class="features">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>هندسة البرمجيات ودورة حياة تطوير الأنظمة</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>الذكاء الاصطناعي وتعلّم الآلة</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>تطوير تطبيقات الويب والهواتف الذكية</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>الخوارزميات وهياكل البيانات وقواعد البيانات</li>
+        </ul>
         <div class="tags">
           <span>البرمجة</span>
           <span>الذكاء الاصطناعي</span>
@@ -970,26 +1000,38 @@
       </div>
       <div class="dept-card reveal">
         <div class="dept-icon">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"/></svg>
         </div>
-        <h3>نظم المعلومات</h3>
-        <p>يجمع بين التقنية والإدارة لتحليل وتصميم نظم المعلومات الإدارية ودعم اتخاذ القرار.</p>
+        <h3>قسم الشبكات</h3>
+        <p>يُركّز على تصميم وإدارة شبكات الحاسوب السلكية واللاسلكية وبناء البنى التحتية للاتصالات، مع مواكبة تقنيات الحوسبة السحابية وإنترنت الأشياء لإعداد مهندسي شبكات مؤهلين لإدارة المنظومات الرقمية الكبيرة.</p>
+        <ul class="features">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>تصميم وإدارة الشبكات والبروتوكولات</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>الحوسبة السحابية ومراكز البيانات</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>إنترنت الأشياء والأنظمة المدمجة</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>الاتصالات اللاسلكية والبنية التحتية</li>
+        </ul>
         <div class="tags">
-          <span>تحليل النظم</span>
-          <span>قواعد البيانات</span>
-          <span>ذكاء الأعمال</span>
+          <span>إدارة الشبكات</span>
+          <span>الحوسبة السحابية</span>
+          <span>إنترنت الأشياء</span>
         </div>
       </div>
       <div class="dept-card reveal">
         <div class="dept-icon">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"/></svg>
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
-        <h3>شبكات المعلومات</h3>
-        <p>يهتم بتصميم وإدارة الشبكات، أمن المعلومات، الحوسبة السحابية، وإنترنت الأشياء.</p>
+        <h3>قسم أمن المعلومات</h3>
+        <p>يهتم بحماية البيانات والأنظمة والشبكات من التهديدات السيبرانية عبر تطبيق تقنيات التشفير وإدارة المخاطر والاستجابة للحوادث، لإعداد متخصصين في الأمن السيبراني يحمون البنى الرقمية للمؤسسات.</p>
+        <ul class="features">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>التشفير وأمن البيانات والاتصالات</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>اختبار الاختراق والأمن الهجومي</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>تحليل الجرائم الرقمية والاستجابة للحوادث</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>إدارة المخاطر وحوكمة أمن المعلومات</li>
+        </ul>
         <div class="tags">
-          <span>أمن المعلومات</span>
-          <span>الحوسبة السحابية</span>
-          <span>إنترنت الأشياء</span>
+          <span>الأمن السيبراني</span>
+          <span>التشفير</span>
+          <span>اختبار الاختراق</span>
         </div>
       </div>
     </div>
@@ -1014,32 +1056,32 @@
       <div class="faculty-card reveal">
         <div class="avatar">ز</div>
         <h3>أ.م.د. زينب علي الحسيني</h3>
-        <div class="role">رئيس قسم علوم الحاسوب</div>
-        <div class="spec">متخصصة في هندسة البرمجيات وأمن البيانات</div>
+        <div class="role">رئيس قسم البرمجيات</div>
+        <div class="spec">متخصصة في هندسة البرمجيات وتطوير الأنظمة</div>
       </div>
       <div class="faculty-card reveal">
         <div class="avatar">م</div>
         <h3>أ.م.د. محمد جاسم الموسوي</h3>
-        <div class="role">رئيس قسم نظم المعلومات</div>
-        <div class="spec">متخصص في قواعد البيانات وذكاء الأعمال</div>
+        <div class="role">رئيس قسم الشبكات</div>
+        <div class="spec">متخصص في الشبكات والحوسبة السحابية</div>
       </div>
       <div class="faculty-card reveal">
         <div class="avatar">ف</div>
         <h3>د. فاطمة حسن الطائي</h3>
-        <div class="role">تدريسية - شبكات المعلومات</div>
-        <div class="spec">متخصصة في أمن الشبكات والحوسبة السحابية</div>
+        <div class="role">رئيس قسم أمن المعلومات</div>
+        <div class="spec">متخصصة في الأمن السيبراني والتشفير</div>
       </div>
       <div class="faculty-card reveal">
         <div class="avatar">ع</div>
         <h3>د. علي عبد الرزاق الجبوري</h3>
-        <div class="role">تدريسي - علوم الحاسوب</div>
-        <div class="spec">متخصص في معالجة الصور والرؤية الحاسوبية</div>
+        <div class="role">تدريسي - قسم البرمجيات</div>
+        <div class="spec">متخصص في الذكاء الاصطناعي والرؤية الحاسوبية</div>
       </div>
       <div class="faculty-card reveal">
         <div class="avatar">ن</div>
         <h3>د. نور الهدى صادق</h3>
-        <div class="role">تدريسية - نظم المعلومات</div>
-        <div class="spec">متخصصة في تحليل النظم وإدارة المشاريع</div>
+        <div class="role">تدريسية - قسم الشبكات</div>
+        <div class="spec">متخصصة في إنترنت الأشياء وأمن الشبكات</div>
       </div>
     </div>
   </div>
@@ -1074,7 +1116,7 @@
         <div class="news-body">
           <span class="tag">مسابقة</span>
           <h3>فوز فريق الكلية بالمركز الأول للبرمجة</h3>
-          <p>حقق فريق طلاب قسم علوم الحاسوب المركز الأول في مسابقة البرمجة الوطنية بين الجامعات العراقية.</p>
+          <p>حقق فريق طلاب قسم البرمجيات المركز الأول في مسابقة البرمجة الوطنية بين الجامعات العراقية.</p>
           <a href="#" class="read-more">اقرأ المزيد ←</a>
         </div>
       </article>
