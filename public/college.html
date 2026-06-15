@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>كلية تكنولوجيا المعلومات - جامعة بابل</title>
+<meta name="description" content="الموقع الرسمي لكلية تكنولوجيا المعلومات في جامعة بابل - العراق. أقسام علوم الحاسوب ونظم المعلومات وشبكات المعلومات." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #1a3a6b;
+    --navy-dark: #112647;
+    --navy-deep: #0c1c38;
+    --gold: #c8a951;
+    --gold-light: #e2c878;
+    --white: #ffffff;
+    --light: #f4f7fc;
+    --gray: #5b6b85;
+    --shadow: 0 10px 30px rgba(12, 28, 56, 0.12);
+    --radius: 14px;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--navy-deep);
+  }
+
+  body {
+    font-family: 'Tajawal', 'Cairo', sans-serif;
+    color: #1f2a3d;
+    line-height: 1.7;
+    background: transparent;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Cairo', sans-serif;
+    line-height: 1.4;
+  }
+
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+  img { max-width: 100%; display: block; }
+
+  /* ===== Animated Canvas Background ===== */
+  #bg-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(circle at 30% 20%, #18335f 0%, #0c1c38 60%, #081428 100%);
+  }
+
+  /* ===== Layout helpers ===== */
+  .container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 22px;
+  }
+
+  section {
+    padding: 90px 0;
+    position: relative;
+  }
+
+  .section-head {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .section-head .eyebrow {
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-size: 0.95rem;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+
+  .section-head h2 {
+    font-size: clamp(1.7rem, 4vw, 2.4rem);
+    color: var(--navy);
+    position: relative;
+    display: inline-block;
+  }
+
+  .section-head h2::after {
+    content: "";
+    position: absolute;
+    bottom: -14px;
+    right: 50%;
+    transform: translateX(50%);
+    width: 70px;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--gold);
+  }
+
+  .section-head p {
+    margin-top: 26px;
+    color: var(--gray);
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ===== Navbar ===== */
+  .navbar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 100;
+    background: rgba(12, 28, 56, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200, 169, 81, 0.2);
+    transition: background 0.3s ease, padding 0.3s ease;
+  }
+
+  .navbar.scrolled {
+    background: rgba(12, 28, 56, 0.97);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--white);
+  }
+
+  .brand .logo {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    display: grid;
+    place-items: center;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 800;
+    color: var(--navy-deep);
+    font-size: 1.3rem;
+    box-shadow: 0 4px 14px rgba(200, 169, 81, 0.4);
+  }
+
+  .brand .brand-text strong {
+    display: block;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    color: var(--white);
+  }
+
+  .brand .brand-text span {
+    font-size: 0.78rem;
+    color: var(--gold-light);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-links a {
+    color: #d7e0f0;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.25s ease, background 0.25s ease;
+  }
+
+  .nav-links a:hover {
+    color: var(--gold-light);
+    background: rgba(200, 169, 81, 0.12);
+  }
+
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+  }
+
+  .menu-toggle span {
+    width: 26px;
+    height: 3px;
+    background: var(--gold-light);
+    border-radius: 3px;
+    transition: 0.3s;
+  }
+
+  .menu-toggle.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .menu-toggle.active span:nth-child(2) { opacity: 0; }
+  .menu-toggle.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+  /* ===== Hero ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: var(--white);
+    padding-top: 100px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    padding: 7px 18px;
+    border: 1px solid rgba(200, 169, 81, 0.45);
+    border-radius: 30px;
+    color: var(--gold-light);
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 26px;
+    background: rgba(200, 169, 81, 0.08);
+  }
+
+  .hero .hero-logo {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 26px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    display: grid;
+    place-items: center;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 800;
+    font-size: 2.6rem;
+    color: var(--navy-deep);
+    box-shadow: 0 10px 40px rgba(200, 169, 81, 0.5);
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 6vw, 3.6rem);
+    margin-bottom: 18px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  .hero h1 .accent { color: var(--gold); }
+
+  .hero p {
+    max-width: 640px;
+    margin: 0 auto 36px;
+    color: #cdd8ec;
+    font-size: 1.12rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 13px 30px;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy-deep);
+    box-shadow: 0 8px 22px rgba(200, 169, 81, 0.4);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(200, 169, 81, 0.55);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+  }
+
+  .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--white);
+    transform: translateY(-3px);
+  }
+
+  /* ===== Stats ===== */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 70px;
+  }
+
+  .stat-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(200, 169, 81, 0.25);
+    border-radius: var(--radius);
+    padding: 26px 16px;
+    backdrop-filter: blur(6px);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+  }
+
+  .stat-card .num {
+    font-family: 'Cairo', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--gold-light);
+  }
+
+  .stat-card .label {
+    color: #cdd8ec;
+    margin-top: 4px;
+    font-size: 0.95rem;
+  }
+
+  /* ===== White sections ===== */
+  .panel {
+    background: var(--light);
+    border-radius: 0;
+  }
+
+  .panel-white { background: var(--white); }
+
+  /* About */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .about-text p { color: var(--gray); margin-bottom: 16px; }
+  .about-text h3 { color: var(--navy); margin: 24px 0 10px; font-size: 1.25rem; }
+
+  .vmg-cards {
+    display: grid;
+    gap: 18px;
+  }
+
+  .vmg-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border-right: 4px solid var(--gold);
+    transition: transform 0.3s ease;
+  }
+
+  .vmg-card:hover { transform: translateX(-6px); }
+
+  .vmg-card .icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    background: rgba(26, 58, 107, 0.1);
+    display: grid;
+    place-items: center;
+    margin-bottom: 12px;
+    color: var(--navy);
+  }
+
+  .vmg-card h3 { color: var(--navy); margin-bottom: 6px; font-size: 1.15rem; }
+  .vmg-card p { color: var(--gray); font-size: 0.95rem; }
+
+  .goals-list { margin-top: 8px; }
+  .goals-list li {
+    position: relative;
+    padding-right: 26px;
+    margin-bottom: 10px;
+    color: var(--gray);
+  }
+  .goals-list li::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 10px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  /* ===== Departments ===== */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+  }
+
+  .dept-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 32px 26px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 4px solid transparent;
+  }
+
+  .dept-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 44px rgba(12, 28, 56, 0.2);
+    border-top-color: var(--gold);
+  }
+
+  .dept-card .dept-icon {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 18px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--navy), var(--navy-dark));
+    display: grid;
+    place-items: center;
+    color: var(--gold-light);
+  }
+
+  .dept-card h3 { color: var(--navy); margin-bottom: 10px; font-size: 1.3rem; }
+  .dept-card p { color: var(--gray); font-size: 0.95rem; margin-bottom: 16px; }
+
+  .dept-card .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .dept-card .tags span {
+    background: rgba(26, 58, 107, 0.08);
+    color: var(--navy);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  /* ===== Faculty ===== */
+  .faculty-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 26px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: transform 0.3s ease;
+  }
+
+  .faculty-card:hover { transform: translateY(-8px); }
+
+  .faculty-card .avatar {
+    width: 92px;
+    height: 92px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    display: grid;
+    place-items: center;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--navy-deep);
+  }
+
+  .faculty-card h3 { color: var(--navy); font-size: 1.15rem; margin-bottom: 4px; }
+  .faculty-card .role { color: var(--gold); font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
+  .faculty-card .spec { color: var(--gray); font-size: 0.9rem; }
+
+  /* ===== News ===== */
+  .news-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .news-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px rgba(12, 28, 56, 0.2);
+  }
+
+  .news-card .news-img {
+    height: 150px;
+    background: linear-gradient(135deg, var(--navy), var(--navy-dark));
+    display: grid;
+    place-items: center;
+    color: var(--gold-light);
+    position: relative;
+  }
+
+  .news-card .date-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: var(--gold);
+    color: var(--navy-deep);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .news-card .news-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+  .news-card .tag { color: var(--gold); font-weight: 700; font-size: 0.82rem; margin-bottom: 8px; }
+  .news-card h3 { color: var(--navy); font-size: 1.15rem; margin-bottom: 10px; }
+  .news-card p { color: var(--gray); font-size: 0.92rem; flex: 1; }
+  .news-card .read-more {
+    margin-top: 14px;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: color 0.25s ease;
+  }
+  .news-card .read-more:hover { color: var(--gold); }
+
+  /* ===== Contact ===== */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .contact-form {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: var(--shadow);
+  }
+
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--navy);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #d9e0ec;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    background: #fafcff;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(200, 169, 81, 0.18);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 120px; }
+
+  .form-note {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: rgba(46, 160, 100, 0.12);
+    color: #1e7a4d;
+    font-weight: 600;
+    font-size: 0.92rem;
+    display: none;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 18px; }
+
+  .info-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .info-card .info-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--navy), var(--navy-dark));
+    display: grid;
+    place-items: center;
+    color: var(--gold-light);
+  }
+
+  .info-card h4 { color: var(--navy); margin-bottom: 4px; font-size: 1.05rem; }
+  .info-card p { color: var(--gray); font-size: 0.93rem; }
+
+  /* ===== Footer ===== */
+  .footer {
+    background: var(--navy-deep);
+    color: #cdd8ec;
+    padding: 56px 0 24px;
+    border-top: 3px solid var(--gold);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 36px;
+  }
+
+  .footer-col h4 {
+    color: var(--white);
+    margin-bottom: 18px;
+    font-size: 1.1rem;
+    position: relative;
+    padding-bottom: 10px;
+  }
+
+  .footer-col h4::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 40px;
+    height: 3px;
+    background: var(--gold);
+    border-radius: 3px;
+  }
+
+  .footer-col p { font-size: 0.92rem; margin-bottom: 12px; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    color: #cdd8ec;
+    font-size: 0.92rem;
+    transition: color 0.25s ease, padding-right 0.25s ease;
+  }
+  .footer-col ul li a:hover { color: var(--gold-light); padding-right: 6px; }
+
+  .footer-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .footer-brand .logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    display: grid;
+    place-items: center;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 800;
+    color: var(--navy-deep);
+  }
+  .footer-brand strong { color: var(--white); font-family: 'Cairo', sans-serif; }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 22px;
+    text-align: center;
+    font-size: 0.88rem;
+    color: #93a3c2;
+  }
+
+  /* ===== Reveal animation ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 900px) {
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .cards-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 720px) {
+    .menu-toggle { display: flex; }
+    .nav-links {
+      position: fixed;
+      top: 72px;
+      right: 0;
+      left: 0;
+      flex-direction: column;
+      align-items: stretch;
+      background: rgba(12, 28, 56, 0.98);
+      padding: 16px 22px 24px;
+      gap: 4px;
+      transform: translateY(-150%);
+      transition: transform 0.35s ease;
+      border-bottom: 1px solid rgba(200, 169, 81, 0.2);
+    }
+    .nav-links.open { transform: translateY(0); }
+    .nav-links a { padding: 12px 14px; }
+    section { padding: 64px 0; }
+    .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  }
+
+  @media (max-width: 480px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .brand .brand-text strong { font-size: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<!-- ===== Navbar ===== -->
+<header class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="brand">
+      <span class="logo">ت</span>
+      <span class="brand-text">
+        <strong>كلية تكنولوجيا المعلومات</strong>
+        <span>جامعة بابل</span>
+      </span>
+    </a>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#about">عن الكلية</a></li>
+        <li><a href="#departments">الأقسام</a></li>
+        <li><a href="#faculty">الكادر التدريسي</a></li>
+        <li><a href="#news">الأخبار</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+      </ul>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="القائمة">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="home">
+  <div class="container">
+    <span class="hero-badge">منارة العلم والتقنية في العراق</span>
+    <div class="hero-logo">IT</div>
+    <h1>كلية <span class="accent">تكنولوجيا المعلومات</span><br>جامعة بابل</h1>
+    <p>نُعدّ كوادر علمية متخصصة في علوم الحاسوب ونظم وشبكات المعلومات، ونسهم في بناء مجتمع رقمي متطور يواكب التطورات التقنية العالمية.</p>
+    <div class="hero-actions">
+      <a href="#departments" class="btn btn-primary">استكشف أقسامنا</a>
+      <a href="#contact" class="btn btn-ghost">تواصل معنا</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="num" data-count="2400">0</div>
+        <div class="label">طالب وطالبة</div>
+      </div>
+      <div class="stat-card">
+        <div class="num" data-count="85">0</div>
+        <div class="label">عضو هيئة تدريس</div>
+      </div>
+      <div class="stat-card">
+        <div class="num" data-count="3">0</div>
+        <div class="label">أقسام علمية</div>
+      </div>
+      <div class="stat-card">
+        <div class="num" data-count="18">0</div>
+        <div class="label">عاماً من العطاء</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== About ===== -->
+<section class="panel-white" id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">من نحن</span>
+      <h2>عن الكلية</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>تأسست كلية تكنولوجيا المعلومات في جامعة بابل عام 2008 لتكون إحدى الكليات الرائدة في مجال التعليم التقني في العراق. تسعى الكلية إلى إعداد كفاءات علمية مؤهلة قادرة على مواكبة التطور المتسارع في تقنيات المعلومات والاتصالات.</p>
+        <p>تضم الكلية ثلاثة أقسام علمية متخصصة، وتوفر بيئة تعليمية حديثة مزوّدة بمختبرات حاسوبية متطورة وكوادر تدريسية ذات خبرة عالية، مع التركيز على الجانب التطبيقي والبحث العلمي.</p>
+        <h3>الأهداف الاستراتيجية</h3>
+        <ul class="goals-list">
+          <li>تخريج كوادر متخصصة قادرة على المنافسة في سوق العمل المحلي والدولي.</li>
+          <li>تعزيز البحث العلمي والابتكار في مجالات تكنولوجيا المعلومات.</li>
+          <li>بناء شراكات مع المؤسسات الحكومية والقطاع الخاص.</li>
+          <li>تطوير المناهج الدراسية بما يتوافق مع المعايير العالمية.</li>
+          <li>خدمة المجتمع عبر الاستشارات التقنية والدورات التدريبية.</li>
+        </ul>
+      </div>
+      <div class="vmg-cards reveal">
+        <div class="vmg-card">
+          <div class="icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <h3>الرؤية</h3>
+          <p>أن نكون كلية رائدة ومعتمدة عالمياً في تعليم تكنولوجيا المعلومات والبحث العلمي وخدمة المجتمع الرقمي.</p>
+        </div>
+        <div class="vmg-card">
+          <div class="icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h3>الرسالة</h3>
+          <p>تقديم تعليم نوعي متميز وإجراء بحوث تطبيقية تسهم في حل مشكلات المجتمع وتطوير البنية التقنية للبلد.</p>
+        </div>
+        <div class="vmg-card">
+          <div class="icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+          <h3>قيمنا</h3>
+          <p>الجودة، النزاهة الأكاديمية، الابتكار، العمل الجماعي، والمسؤولية المجتمعية في كل ما نقدمه.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Departments ===== -->
+<section class="panel" id="departments">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">الأقسام الأكاديمية</span>
+      <h2>أقسامنا العلمية</h2>
+      <p>ثلاثة أقسام متخصصة تمنح درجة البكالوريوس في مجالات تكنولوجيا المعلومات المختلفة.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="dept-card reveal">
+        <div class="dept-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3>علوم الحاسوب</h3>
+        <p>يركز على البرمجة، الخوارزميات، الذكاء الاصطناعي، وتطوير البرمجيات وقواعد البيانات.</p>
+        <div class="tags">
+          <span>البرمجة</span>
+          <span>الذكاء الاصطناعي</span>
+          <span>هندسة البرمجيات</span>
+        </div>
+      </div>
+      <div class="dept-card reveal">
+        <div class="dept-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        </div>
+        <h3>نظم المعلومات</h3>
+        <p>يجمع بين التقنية والإدارة لتحليل وتصميم نظم المعلومات الإدارية ودعم اتخاذ القرار.</p>
+        <div class="tags">
+          <span>تحليل النظم</span>
+          <span>قواعد البيانات</span>
+          <span>ذكاء الأعمال</span>
+        </div>
+      </div>
+      <div class="dept-card reveal">
+        <div class="dept-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"/></svg>
+        </div>
+        <h3>شبكات المعلومات</h3>
+        <p>يهتم بتصميم وإدارة الشبكات، أمن المعلومات، الحوسبة السحابية، وإنترنت الأشياء.</p>
+        <div class="tags">
+          <span>أمن المعلومات</span>
+          <span>الحوسبة السحابية</span>
+          <span>إنترنت الأشياء</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Faculty ===== -->
+<section class="panel-white" id="faculty">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">أعضاء هيئة التدريس</span>
+      <h2>الكادر التدريسي</h2>
+      <p>نخبة من الأساتذة الأكاديميين ذوي الخبرة في مختلف تخصصات تكنولوجيا المعلومات.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="faculty-card reveal">
+        <div class="avatar">أ</div>
+        <h3>أ.د. أحمد كاظم العبادي</h3>
+        <div class="role">عميد الكلية</div>
+        <div class="spec">أستاذ في الذكاء الاصطناعي وتعلم الآلة</div>
+      </div>
+      <div class="faculty-card reveal">
+        <div class="avatar">ز</div>
+        <h3>أ.م.د. زينب علي الحسيني</h3>
+        <div class="role">رئيس قسم علوم الحاسوب</div>
+        <div class="spec">متخصصة في هندسة البرمجيات وأمن البيانات</div>
+      </div>
+      <div class="faculty-card reveal">
+        <div class="avatar">م</div>
+        <h3>أ.م.د. محمد جاسم الموسوي</h3>
+        <div class="role">رئيس قسم نظم المعلومات</div>
+        <div class="spec">متخصص في قواعد البيانات وذكاء الأعمال</div>
+      </div>
+      <div class="faculty-card reveal">
+        <div class="avatar">ف</div>
+        <h3>د. فاطمة حسن الطائي</h3>
+        <div class="role">تدريسية - شبكات المعلومات</div>
+        <div class="spec">متخصصة في أمن الشبكات والحوسبة السحابية</div>
+      </div>
+      <div class="faculty-card reveal">
+        <div class="avatar">ع</div>
+        <h3>د. علي عبد الرزاق الجبوري</h3>
+        <div class="role">تدريسي - علوم الحاسوب</div>
+        <div class="spec">متخصص في معالجة الصور والرؤية الحاسوبية</div>
+      </div>
+      <div class="faculty-card reveal">
+        <div class="avatar">ن</div>
+        <h3>د. نور الهدى صادق</h3>
+        <div class="role">تدريسية - نظم المعلومات</div>
+        <div class="spec">متخصصة في تحليل النظم وإدارة المشاريع</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== News ===== -->
+<section class="panel" id="news">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">آخر المستجدات</span>
+      <h2>الأخبار والإعلانات</h2>
+      <p>تابع أحدث الفعاليات والإعلانات الأكاديمية في كلية تكنولوجيا المعلومات.</p>
+    </div>
+    <div class="cards-grid">
+      <article class="news-card reveal">
+        <div class="news-img">
+          <span class="date-badge">10 آذار 2026</span>
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <div class="news-body">
+          <span class="tag">أكاديمي</span>
+          <h3>افتتاح مختبر الذكاء الاصطناعي الجديد</h3>
+          <p>افتتحت الكلية مختبراً متطوراً للذكاء الاصطناعي مزوّداً بأحدث الأجهزة لدعم البحوث الطلابية والدراسات العليا.</p>
+          <a href="#" class="read-more">اقرأ المزيد ←</a>
+        </div>
+      </article>
+      <article class="news-card reveal">
+        <div class="news-img">
+          <span class="date-badge">28 شباط 2026</span>
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
+        </div>
+        <div class="news-body">
+          <span class="tag">مسابقة</span>
+          <h3>فوز فريق الكلية بالمركز الأول للبرمجة</h3>
+          <p>حقق فريق طلاب قسم علوم الحاسوب المركز الأول في مسابقة البرمجة الوطنية بين الجامعات العراقية.</p>
+          <a href="#" class="read-more">اقرأ المزيد ←</a>
+        </div>
+      </article>
+      <article class="news-card reveal">
+        <div class="news-img">
+          <span class="date-badge">15 شباط 2026</span>
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="news-body">
+          <span class="tag">إعلان</span>
+          <h3>بدء التسجيل للدورات التدريبية الصيفية</h3>
+          <p>تعلن الكلية عن فتح باب التسجيل في دورات الأمن السيبراني وتحليل البيانات وتطوير تطبيقات الويب.</p>
+          <a href="#" class="read-more">اقرأ المزيد ←</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section class="panel-white" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">نحن هنا لمساعدتك</span>
+      <h2>تواصل معنا</h2>
+      <p>هل لديك استفسار؟ راسلنا عبر النموذج أدناه أو تواصل معنا مباشرة.</p>
+    </div>
+    <div class="contact-grid">
+      <form class="contact-form reveal" id="contactForm">
+        <div class="form-group">
+          <label for="name">الاسم الكامل</label>
+          <input type="text" id="name" name="name" placeholder="أدخل اسمك الكامل" required />
+        </div>
+        <div class="form-group">
+          <label for="email">البريد الإلكتروني</label>
+          <input type="email" id="email" name="email" placeholder="example@uobabylon.edu.iq" required />
+        </div>
+        <div class="form-group">
+          <label for="subject">الموضوع</label>
+          <input type="text" id="subject" name="subject" placeholder="موضوع الرسالة" required />
+        </div>
+        <div class="form-group">
+          <label for="message">الرسالة</label>
+          <textarea id="message" name="message" placeholder="اكتب رسالتك هنا..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">إرسال الرسالة</button>
+        <div class="form-note" id="formNote">تم إرسال رسالتك بنجاح! سنتواصل معك قريباً.</div>
+      </form>
+
+      <div class="contact-info reveal">
+        <div class="info-card">
+          <div class="info-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <h4>العنوان</h4>
+            <p>جامعة بابل - مجمع الكليات، الحلة، محافظة بابل، العراق</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <h4>الهاتف</h4>
+            <p>‎+964 770 123 4567<br>‎+964 30 123 456</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+          </div>
+          <div>
+            <h4>البريد الإلكتروني</h4>
+            <p>it.college@uobabylon.edu.iq</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <h4>ساعات العمل</h4>
+            <p>الأحد - الخميس: 8:00 صباحاً - 3:00 عصراً</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand">
+          <span class="logo">ت</span>
+          <strong>كلية تكنولوجيا المعلومات</strong>
+        </div>
+        <p>كلية تكنولوجيا المعلومات في جامعة بابل، إحدى الكليات الرائدة في إعداد كوادر تقنية متخصصة تخدم المجتمع العراقي وتواكب التطور التقني العالمي.</p>
+      </div>
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="#home">الرئيسية</a></li>
+          <li><a href="#about">عن الكلية</a></li>
+          <li><a href="#departments">الأقسام الأكاديمية</a></li>
+          <li><a href="#faculty">الكادر التدريسي</a></li>
+          <li><a href="#news">الأخبار والإعلانات</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>تواصل معنا</h4>
+        <ul>
+          <li><a href="#contact">الحلة، محافظة بابل، العراق</a></li>
+          <li><a href="tel:+9647701234567">‎+964 770 123 4567</a></li>
+          <li><a href="mailto:it.college@uobabylon.edu.iq">it.college@uobabylon.edu.iq</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 كلية تكنولوجيا المعلومات - جامعة بابل. جميع الحقوق محفوظة.
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ===== Navbar scroll + mobile menu ===== */
+  const navbar = document.getElementById('navbar');
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  menuToggle.addEventListener('click', () => {
+    menuToggle.classList.toggle('active');
+    navLinks.classList.toggle('open');
+  });
+
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      menuToggle.classList.remove('active');
+      navLinks.classList.remove('open');
+    });
+  });
+
+  /* ===== Contact form ===== */
+  const form = document.getElementById('contactForm');
+  const formNote = document.getElementById('formNote');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    formNote.style.display = 'block';
+    form.reset();
+    setTimeout(() => { formNote.style.display = 'none'; }, 5000);
+  });
+
+  /* ===== Reveal on scroll ===== */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  /* ===== Animated counters ===== */
+  const counters = document.querySelectorAll('.num[data-count]');
+  let countersStarted = false;
+  function runCounters() {
+    counters.forEach(counter => {
+      const target = +counter.getAttribute('data-count');
+      const duration = 1600;
+      const startTime = performance.now();
+      function update(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        counter.textContent = Math.floor(eased * target).toLocaleString('ar-EG');
+        if (progress < 1) requestAnimationFrame(update);
+        else counter.textContent = target.toLocaleString('ar-EG') + (target >= 100 ? '+' : '');
+      }
+      requestAnimationFrame(update);
+    });
+  }
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !countersStarted) {
+        countersStarted = true;
+        runCounters();
+      }
+    });
+  }, { threshold: 0.4 });
+  const statsEl = document.querySelector('.stats');
+  if (statsEl) statsObserver.observe(statsEl);
+
+  /* ===== Particle background (Canvas) ===== */
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let width, height;
+  const mouse = { x: null, y: null, radius: 140 };
+
+  const COLORS = ['rgba(120, 175, 255, ALPHA)', 'rgba(200, 169, 81, ALPHA)'];
+
+  function setCanvasSize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+
+  function particleCount() {
+    // density adapts to screen size, capped for performance
+    return Math.min(Math.floor((width * height) / 13000), 110);
+  }
+
+  class Particle {
+    constructor() {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height;
+      this.vx = (Math.random() - 0.5) * 0.5;
+      this.vy = (Math.random() - 0.5) * 0.5;
+      this.size = Math.random() * 2 + 1;
+      this.colorBase = Math.random() > 0.65 ? COLORS[1] : COLORS[0];
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fillStyle = this.colorBase.replace('ALPHA', '0.75');
+      ctx.fill();
+    }
+    update() {
+      // gentle drift
+      this.x += this.vx;
+      this.y += this.vy;
+
+      // bounce on edges
+      if (this.x < 0 || this.x > width) this.vx *= -1;
+      if (this.y < 0 || this.y > height) this.vy *= -1;
+
+      // attraction toward mouse
+      if (mouse.x !== null) {
+        const dx = mouse.x - this.x;
+        const dy = mouse.y - this.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < mouse.radius && dist > 0) {
+          const force = (mouse.radius - dist) / mouse.radius;
+          this.x += (dx / dist) * force * 1.2;
+          this.y += (dy / dist) * force * 1.2;
+        }
+      }
+    }
+  }
+
+  function initParticles() {
+    particles = [];
+    const count = particleCount();
+    for (let i = 0; i < count; i++) particles.push(new Particle());
+  }
+
+  function connectParticles() {
+    const maxDist = 130;
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < maxDist) {
+          const alpha = (1 - dist / maxDist) * 0.4;
+          ctx.beginPath();
+          ctx.strokeStyle = 'rgba(140, 185, 255,' + alpha + ')';
+          ctx.lineWidth = 0.6;
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+    particles.forEach(p => { p.update(); p.draw(); });
+    connectParticles();
+    requestAnimationFrame(animate);
+  }
+
+  window.addEventListener('mousemove', (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+  window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
+  window.addEventListener('touchmove', (e) => {
+    if (e.touches.length) { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; }
+  }, { passive: true });
+  window.addEventListener('touchend', () => { mouse.x = null; mouse.y = null; });
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { setCanvasSize(); initParticles(); }, 150);
+  });
+
+  setCanvasSize();
+  initParticles();
+  animate();
+</script>
+</body>
+</html>
